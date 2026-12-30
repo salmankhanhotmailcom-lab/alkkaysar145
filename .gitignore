@@ -2,3 +2,6 @@ __pycache__/
 *.py[cod]
 *.tmp
 /release_portal/
+discord_tool/.env
+discord_tool/data/
+discord_tool/__pycache__/

@@ -1,0 +1,30 @@
+# Discord Guild Key Tool
+
+بوت Discord عربي يخزن مفتاحًا مشفرًا مستقلًا لكل سيرفر.
+
+## إعداد البوت
+
+1. افتح بوابة مطوري Discord وأنشئ Application وBot.
+2. فعّل تطبيق الأوامر وأضف البوت إلى سيرفراتك بصلاحية `applications.commands`.
+3. انسخ `.env.example` إلى `.env`.
+4. ضع Bot Token في `DISCORD_BOT_TOKEN`.
+5. أنشئ مفتاح تخزين مشفرًا:
+
+```powershell
+python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+```
+
+ضع النتيجة في `DISCORD_VAULT_KEY`.
+
+## التشغيل
+
+شغّل `run_discord_tool.bat`.
+
+## الأوامر
+
+- `/ping`
+- `/guild-key set`
+- `/guild-key status`
+- `/guild-key clear`
+
+أوامر إدارة المفاتيح متاحة للأدمن فقط، ولا تظهر قيمة المفتاح في الردود.
