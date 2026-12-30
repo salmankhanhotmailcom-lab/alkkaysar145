@@ -1,0 +1,9 @@
+Windows DPI Helper includes third-party components:
+
+- PyDivert 4.0.1 is dual-licensed under LGPL-3.0-or-later or GPL-2.0-or-later.
+  The applicable license texts are included in this folder. Source:
+  https://github.com/ffalcinelli/pydivert
+- PyInstaller's bootloader is distributed under GPL-2.0-or-later with an
+  exception. Its license text is included in this folder.
+- Python is distributed under the Python Software Foundation License:
+  https://docs.python.org/3/license.html

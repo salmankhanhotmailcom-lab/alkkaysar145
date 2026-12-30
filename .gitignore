@@ -8,3 +8,6 @@ discord_tool/__pycache__/
 windows_dpi_tool/.venv/
 windows_dpi_tool/__pycache__/
 windows_dpi_tool/logs/
+windows_dpi_tool/build/
+windows_dpi_tool/dist/
+windows_dpi_tool/*.spec

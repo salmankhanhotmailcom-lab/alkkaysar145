@@ -4,4 +4,4 @@ services:
     runtime: static
     branch: main
     buildCommand: echo "Publishing Windows DPI Helper downloads"
-    staticPublishPath: ./windows_dpi_tool
+    staticPublishPath: ./windows_dpi_tool/public
