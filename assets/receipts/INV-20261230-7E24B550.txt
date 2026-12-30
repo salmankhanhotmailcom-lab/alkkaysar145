@@ -1,0 +1,10 @@
+order_id: INV-20261230-7E24B550
+date: 2026-12-30 19:32:05
+name: PUBG: BATTLEGROUNDS
+store: Store
+price_display: مجاني
+amount_usd: 0.0
+wallet_remaining_usd: 0.0
+buyer: DesktopHub User
+note: شراء مباشر من محفظة Desktop Hub
+status: paid_from_wallet

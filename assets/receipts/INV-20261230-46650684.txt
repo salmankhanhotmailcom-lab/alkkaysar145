@@ -1,0 +1,10 @@
+order_id: INV-20261230-46650684
+date: 2026-12-30 19:33:56
+name: ELDEN RING
+store: Store
+price_display: 38.99 USD
+amount_usd: 38.99
+wallet_remaining_usd: 61.01
+buyer: DesktopHub User
+note: شراء مباشر من محفظة Desktop Hub
+status: paid_from_wallet
