@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="تنزيل ملفات Windows DPI Helper وتعليمات تشغيلها محليًا.">
+  <title>تنزيل Windows DPI Helper</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background: #101720;
+      color: #e8eef5;
+    }
+    body {
+      box-sizing: border-box;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 48px 20px;
+    }
+    main {
+      padding: 28px;
+      border: 1px solid #304154;
+      border-radius: 16px;
+      background: #182331;
+    }
+    h1 { margin-top: 0; }
+    p, li { line-height: 1.8; color: #c0ccda; }
+    a { color: #81c4ff; }
+    .warning {
+      padding: 12px 16px;
+      border-right: 4px solid #f5b942;
+      background: #222c38;
+    }
+    ul { padding-right: 22px; }
+    li { margin: 8px 0; }
+    .button {
+      display: inline-block;
+      margin: 12px 0;
+      padding: 11px 18px;
+      border-radius: 8px;
+      background: #16794b;
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Windows DPI Helper</h1>
+    <p>هذه الصفحة تستضيف ملفات التنزيل فقط. الأداة لا تعمل على Render؛ شغّلها محليًا على Windows.</p>
+    <p class="warning">
+      تتطلب Windows 11 ‏64-bit وصلاحية Administrator. يقوم WinDivert بتحميل برنامج تشغيل عند الالتقاط؛
+      لا تشغّل أدوات WinDivert أخرى بالتوازي.
+    </p>
+    <ol>
+      <li>نزّل الملفات التالية إلى مجلد واحد على جهازك.</li>
+      <li>شغّل <code>setup.bat</code> مرة واحدة.</li>
+      <li>شغّل <code>run_admin.bat</code> كمسؤول، ثم اضغط «ابدأ» داخل التطبيق.</li>
+    </ol>
+    <a class="button" href="setup.bat" download>تنزيل setup.bat</a>
+    <h2>ملفات الأداة</h2>
+    <ul>
+      <li><a href="run_admin.bat" download>run_admin.bat</a></li>
+      <li><a href="app.py" download>app.py</a></li>
+      <li><a href="dpi_core.py" download>dpi_core.py</a></li>
+      <li><a href="requirements.txt" download>requirements.txt</a></li>
+      <li><a href="README.md" download>README.md</a></li>
+      <li><a href="test_dpi_core.py" download>test_dpi_core.py</a></li>
+    </ul>
+    <p><a href="https://github.com/salmankhanhotmailcom-lab/alkkaysar145/tree/main/windows_dpi_tool">عرض الملفات على GitHub</a></p>
+  </main>
+</body>
+</html>

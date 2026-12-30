@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: windows-dpi-helper-downloads
+    runtime: static
+    branch: main
+    buildCommand: echo "Publishing Windows DPI Helper downloads"
+    staticPublishPath: ./windows_dpi_tool
