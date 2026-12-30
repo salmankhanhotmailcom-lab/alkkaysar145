@@ -1,357 +1,69 @@
 {
-  "total_items": 50000,
+  "total_items": 7885,
   "chunk_size": 1000,
-  "total_chunks": 50,
+  "total_chunks": 8,
   "parts": [
     {
       "part": 1,
       "file": "./catalog/part_001.json",
       "count": 1000,
-      "first_title": "Game Title #00001",
-      "last_title": "Game Title #01000"
+      "first_title": "Another Crab's Treasure",
+      "last_title": "Banquet for Fools Soundtrack"
     },
     {
       "part": 2,
       "file": "./catalog/part_002.json",
       "count": 1000,
-      "first_title": "Game Title #01001",
-      "last_title": "Game Title #02000"
+      "first_title": "Bare Witness",
+      "last_title": "Cloudpunk: Ultimate Edition"
     },
     {
       "part": 3,
       "file": "./catalog/part_003.json",
       "count": 1000,
-      "first_title": "Game Title #02001",
-      "last_title": "Game Title #03000"
+      "first_title": "Cloudsphere",
+      "last_title": "DRAGON RUINS II: AFTERMATH + SOUNDTRACK"
     },
     {
       "part": 4,
       "file": "./catalog/part_004.json",
       "count": 1000,
-      "first_title": "Game Title #03001",
-      "last_title": "Game Title #04000"
+      "first_title": "Dragon Ruins II: Aftermath Soundtrack",
+      "last_title": "Foretales"
     },
     {
       "part": 5,
       "file": "./catalog/part_005.json",
       "count": 1000,
-      "first_title": "Game Title #04001",
-      "last_title": "Game Title #05000"
+      "first_title": "Foretales - Artbook",
+      "last_title": "Holy Valkyrie ExS-TIA P Parallel Episode 1: Magical Girl Pastel Marie"
     },
     {
       "part": 6,
       "file": "./catalog/part_006.json",
       "count": 1000,
-      "first_title": "Game Title #05001",
-      "last_title": "Game Title #06000"
+      "first_title": "Holy Valkyrie ExS-TIA P Parallel Episode 1: Magical Girl Pastel Marie UNRATED",
+      "last_title": "LEGO® Batman™ 3: Beyond Gotham Season Pass"
     },
     {
       "part": 7,
       "file": "./catalog/part_007.json",
       "count": 1000,
-      "first_title": "Game Title #06001",
-      "last_title": "Game Title #07000"
+      "first_title": "LEGO® Batman™: The Videogame",
+      "last_title": "My Life as a Cult Leader"
     },
     {
       "part": 8,
       "file": "./catalog/part_008.json",
-      "count": 1000,
-      "first_title": "Game Title #07001",
-      "last_title": "Game Title #08000"
-    },
-    {
-      "part": 9,
-      "file": "./catalog/part_009.json",
-      "count": 1000,
-      "first_title": "Game Title #08001",
-      "last_title": "Game Title #09000"
-    },
-    {
-      "part": 10,
-      "file": "./catalog/part_010.json",
-      "count": 1000,
-      "first_title": "Game Title #09001",
-      "last_title": "Game Title #10000"
-    },
-    {
-      "part": 11,
-      "file": "./catalog/part_011.json",
-      "count": 1000,
-      "first_title": "Game Title #10001",
-      "last_title": "Game Title #11000"
-    },
-    {
-      "part": 12,
-      "file": "./catalog/part_012.json",
-      "count": 1000,
-      "first_title": "Game Title #11001",
-      "last_title": "Game Title #12000"
-    },
-    {
-      "part": 13,
-      "file": "./catalog/part_013.json",
-      "count": 1000,
-      "first_title": "Game Title #12001",
-      "last_title": "Game Title #13000"
-    },
-    {
-      "part": 14,
-      "file": "./catalog/part_014.json",
-      "count": 1000,
-      "first_title": "Game Title #13001",
-      "last_title": "Game Title #14000"
-    },
-    {
-      "part": 15,
-      "file": "./catalog/part_015.json",
-      "count": 1000,
-      "first_title": "Game Title #14001",
-      "last_title": "Game Title #15000"
-    },
-    {
-      "part": 16,
-      "file": "./catalog/part_016.json",
-      "count": 1000,
-      "first_title": "Game Title #15001",
-      "last_title": "Game Title #16000"
-    },
-    {
-      "part": 17,
-      "file": "./catalog/part_017.json",
-      "count": 1000,
-      "first_title": "Game Title #16001",
-      "last_title": "Game Title #17000"
-    },
-    {
-      "part": 18,
-      "file": "./catalog/part_018.json",
-      "count": 1000,
-      "first_title": "Game Title #17001",
-      "last_title": "Game Title #18000"
-    },
-    {
-      "part": 19,
-      "file": "./catalog/part_019.json",
-      "count": 1000,
-      "first_title": "Game Title #18001",
-      "last_title": "Game Title #19000"
-    },
-    {
-      "part": 20,
-      "file": "./catalog/part_020.json",
-      "count": 1000,
-      "first_title": "Game Title #19001",
-      "last_title": "Game Title #20000"
-    },
-    {
-      "part": 21,
-      "file": "./catalog/part_021.json",
-      "count": 1000,
-      "first_title": "Game Title #20001",
-      "last_title": "Game Title #21000"
-    },
-    {
-      "part": 22,
-      "file": "./catalog/part_022.json",
-      "count": 1000,
-      "first_title": "Game Title #21001",
-      "last_title": "Game Title #22000"
-    },
-    {
-      "part": 23,
-      "file": "./catalog/part_023.json",
-      "count": 1000,
-      "first_title": "Game Title #22001",
-      "last_title": "Game Title #23000"
-    },
-    {
-      "part": 24,
-      "file": "./catalog/part_024.json",
-      "count": 1000,
-      "first_title": "Game Title #23001",
-      "last_title": "Game Title #24000"
-    },
-    {
-      "part": 25,
-      "file": "./catalog/part_025.json",
-      "count": 1000,
-      "first_title": "Game Title #24001",
-      "last_title": "Game Title #25000"
-    },
-    {
-      "part": 26,
-      "file": "./catalog/part_026.json",
-      "count": 1000,
-      "first_title": "Game Title #25001",
-      "last_title": "Game Title #26000"
-    },
-    {
-      "part": 27,
-      "file": "./catalog/part_027.json",
-      "count": 1000,
-      "first_title": "Game Title #26001",
-      "last_title": "Game Title #27000"
-    },
-    {
-      "part": 28,
-      "file": "./catalog/part_028.json",
-      "count": 1000,
-      "first_title": "Game Title #27001",
-      "last_title": "Game Title #28000"
-    },
-    {
-      "part": 29,
-      "file": "./catalog/part_029.json",
-      "count": 1000,
-      "first_title": "Game Title #28001",
-      "last_title": "Game Title #29000"
-    },
-    {
-      "part": 30,
-      "file": "./catalog/part_030.json",
-      "count": 1000,
-      "first_title": "Game Title #29001",
-      "last_title": "Game Title #30000"
-    },
-    {
-      "part": 31,
-      "file": "./catalog/part_031.json",
-      "count": 1000,
-      "first_title": "Game Title #30001",
-      "last_title": "Game Title #31000"
-    },
-    {
-      "part": 32,
-      "file": "./catalog/part_032.json",
-      "count": 1000,
-      "first_title": "Game Title #31001",
-      "last_title": "Game Title #32000"
-    },
-    {
-      "part": 33,
-      "file": "./catalog/part_033.json",
-      "count": 1000,
-      "first_title": "Game Title #32001",
-      "last_title": "Game Title #33000"
-    },
-    {
-      "part": 34,
-      "file": "./catalog/part_034.json",
-      "count": 1000,
-      "first_title": "Game Title #33001",
-      "last_title": "Game Title #34000"
-    },
-    {
-      "part": 35,
-      "file": "./catalog/part_035.json",
-      "count": 1000,
-      "first_title": "Game Title #34001",
-      "last_title": "Game Title #35000"
-    },
-    {
-      "part": 36,
-      "file": "./catalog/part_036.json",
-      "count": 1000,
-      "first_title": "Game Title #35001",
-      "last_title": "Game Title #36000"
-    },
-    {
-      "part": 37,
-      "file": "./catalog/part_037.json",
-      "count": 1000,
-      "first_title": "Game Title #36001",
-      "last_title": "Game Title #37000"
-    },
-    {
-      "part": 38,
-      "file": "./catalog/part_038.json",
-      "count": 1000,
-      "first_title": "Game Title #37001",
-      "last_title": "Game Title #38000"
-    },
-    {
-      "part": 39,
-      "file": "./catalog/part_039.json",
-      "count": 1000,
-      "first_title": "Game Title #38001",
-      "last_title": "Game Title #39000"
-    },
-    {
-      "part": 40,
-      "file": "./catalog/part_040.json",
-      "count": 1000,
-      "first_title": "Game Title #39001",
-      "last_title": "Game Title #40000"
-    },
-    {
-      "part": 41,
-      "file": "./catalog/part_041.json",
-      "count": 1000,
-      "first_title": "Game Title #40001",
-      "last_title": "Game Title #41000"
-    },
-    {
-      "part": 42,
-      "file": "./catalog/part_042.json",
-      "count": 1000,
-      "first_title": "Game Title #41001",
-      "last_title": "Game Title #42000"
-    },
-    {
-      "part": 43,
-      "file": "./catalog/part_043.json",
-      "count": 1000,
-      "first_title": "Game Title #42001",
-      "last_title": "Game Title #43000"
-    },
-    {
-      "part": 44,
-      "file": "./catalog/part_044.json",
-      "count": 1000,
-      "first_title": "Game Title #43001",
-      "last_title": "Game Title #44000"
-    },
-    {
-      "part": 45,
-      "file": "./catalog/part_045.json",
-      "count": 1000,
-      "first_title": "Game Title #44001",
-      "last_title": "Game Title #45000"
-    },
-    {
-      "part": 46,
-      "file": "./catalog/part_046.json",
-      "count": 1000,
-      "first_title": "Game Title #45001",
-      "last_title": "Game Title #46000"
-    },
-    {
-      "part": 47,
-      "file": "./catalog/part_047.json",
-      "count": 1000,
-      "first_title": "Game Title #46001",
-      "last_title": "Game Title #47000"
-    },
-    {
-      "part": 48,
-      "file": "./catalog/part_048.json",
-      "count": 1000,
-      "first_title": "Game Title #47001",
-      "last_title": "Game Title #48000"
-    },
-    {
-      "part": 49,
-      "file": "./catalog/part_049.json",
-      "count": 1000,
-      "first_title": "Game Title #48001",
-      "last_title": "Game Title #49000"
-    },
-    {
-      "part": 50,
-      "file": "./catalog/part_050.json",
-      "count": 1000,
-      "first_title": "Game Title #49001",
-      "last_title": "Game Title #50000"
+      "count": 885,
+      "first_title": "My Life as a Cult Leader UNRATED",
+      "last_title": "寝取らせ温泉旅行３"
     }
-  ]
+  ],
+  "sources": [
+    "Steam",
+    "GOG",
+    "Epic Games"
+  ],
+  "generated_from": "Official/live store APIs"
 }

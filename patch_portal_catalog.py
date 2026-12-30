@@ -7,7 +7,7 @@ html = idx_path.read_text(encoding="utf-8")
 catalog_ui = """
       <div class="toolbar" style="margin-top:18px;">
         <select id="partSelect" onchange="loadPart(this.value)">
-          <option value="">تحميل جزء من الكتالوج (50,000 لعبة)</option>
+          <option value="">تحميل جزء من الكتالوج الحقيقي</option>
         </select>
         <button class="btn btn-sec" onclick="loadNextPart()">الجزء التالي</button>
         <span id="catalogMeta" style="color:var(--muted);font-size:13px;"></span>
