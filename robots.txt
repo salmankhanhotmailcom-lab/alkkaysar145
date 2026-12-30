@@ -1,0 +1,3 @@
+﻿User-agent: *
+Allow: /
+Sitemap: https://salmankhanhotmailcom-lab.github.io/alkkaysar145/sitemap.xml

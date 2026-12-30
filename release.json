@@ -1,0 +1,11 @@
+{
+  "name": "DesktopHub",
+  "version": "1.1.0",
+  "channel": "stable",
+  "file": "DesktopHub-Windows.zip",
+  "size_bytes": 8008027,
+  "sha256": "ea680fddff61e5c0fbe537de99b377942b6fdccae8231e7d6ca5e3c3083bf41c",
+  "released_at": "2026-12-30T17:23:51Z",
+  "download_url": "./DesktopHub-Windows.zip",
+  "checksum_url": "./SHA256SUMS.txt"
+}

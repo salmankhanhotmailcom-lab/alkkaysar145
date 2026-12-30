@@ -1,0 +1,20 @@
+{
+  "games": [],
+  "files": [],
+  "windows_tools": [],
+  "store_catalog": [],
+  "cart": [],
+  "wishlist": [],
+  "orders": [],
+  "wallet": {
+    "balance_usd": 0.0,
+    "steam_linked_usd": 0.0,
+    "epic_linked_usd": 0.0,
+    "currencies": {
+      "hub": "USD",
+      "steam": "USD",
+      "epic": "USD"
+    },
+    "transactions": []
+  }
+}
