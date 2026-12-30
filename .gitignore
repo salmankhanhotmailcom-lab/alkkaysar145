@@ -5,3 +5,6 @@ __pycache__/
 discord_tool/.env
 discord_tool/data/
 discord_tool/__pycache__/
+windows_dpi_tool/.venv/
+windows_dpi_tool/__pycache__/
+windows_dpi_tool/logs/
