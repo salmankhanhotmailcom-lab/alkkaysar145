@@ -118,7 +118,8 @@ def main() -> int:
         print("DISCORD_BOT_TOKEN is missing. Copy .env.example to .env.", file=sys.stderr)
         return 2
     try:
-        vault = GuildVault(BASE_DIR / "data" / "guild_secrets.json")
+        vault_path = Path(os.getenv("DISCORD_VAULT_FILE", BASE_DIR / "data" / "guild_secrets.json"))
+        vault = GuildVault(vault_path)
     except ValueError as exc:
         print(str(exc), file=sys.stderr)
         print("Generate a key with:", file=sys.stderr)

@@ -20,6 +20,19 @@ python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().d
 
 شغّل `run_discord_tool.bat`.
 
+## النشر على Render
+
+ملف `render.yaml` في جذر المشروع ينشئ Background Worker في Frankfurt مع قرص دائم
+لتخزين المفاتيح المشفرة. الخطة تبدأ من نحو 7 دولارات شهريًا، والقرص 1GB نحو
+0.25 دولار شهريًا؛ قد تتغير الأسعار حسب Render.
+
+1. من Render اختر **New → Blueprint** واربط مستودع GitHub نفسه.
+2. عند إنشاء Blueprint أدخل `DISCORD_BOT_TOKEN` من Discord Developer Portal.
+3. أنشئ مفتاح Fernet محليًا بالأمر أعلاه، ثم أدخله كـ `DISCORD_VAULT_KEY`.
+4. لا تضع الأسرار في GitHub أو المحادثة. سيُحفظ مخزن المفاتيح على قرص Render الدائم.
+
+أقرب منطقة متاحة لتركيا هي Frankfurt؛ Render لا يوفر منطقة داخل تركيا حاليًا.
+
 ## الأوامر
 
 - `/ping`

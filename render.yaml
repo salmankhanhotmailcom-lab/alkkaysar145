@@ -1,0 +1,20 @@
+services:
+  - type: worker
+    name: discord-guild-key-bot
+    runtime: python
+    region: frankfurt
+    plan: 0.5c-512mb
+    rootDir: discord_tool
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    disk:
+      name: guild-key-vault
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DISCORD_BOT_TOKEN
+        sync: false
+      - key: DISCORD_VAULT_KEY
+        sync: false
+      - key: DISCORD_VAULT_FILE
+        value: /var/data/guild_secrets.json
