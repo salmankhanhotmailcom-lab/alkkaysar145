@@ -14,7 +14,7 @@ if errorlevel 1 goto failed
 if exist "build" rmdir /s /q "build"
 if exist "dist" rmdir /s /q "dist"
 
-".venv\Scripts\python.exe" -m PyInstaller --noconfirm --clean --windowed --name WindowsDpiHelper app.py
+".venv\Scripts\python.exe" -m PyInstaller --noconfirm --clean --windowed --uac-admin --name WindowsDpiHelper app.py
 if errorlevel 1 goto failed
 
 if not exist "public" mkdir "public"
