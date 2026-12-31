@@ -18,9 +18,9 @@ class WindowsDpiTool:
     def __init__(self, root: tk.Tk):
         self.root = root
         self.root.title("DPI Helper — Windows")
-        self.root.geometry("620x390")
-        self.root.minsize(560, 350)
-        self.root.configure(bg="#101720")
+        self.root.geometry("760x580")
+        self.root.minsize(700, 540)
+        self.root.configure(bg="#0b1220")
 
         self.messages = queue.Queue()
         self.stop_event = None
@@ -30,8 +30,9 @@ class WindowsDpiTool:
         self.packets_seen = 0
         self.packets_split = 0
 
-        self.status = tk.StringVar(value="متوقف")
-        self.stats = tk.StringVar(value="الحزم المفحوصة: 0  •  الحزم المقسّمة: 0")
+        self.status = tk.StringVar(value="متوقف / STOPPED")
+        self.packets_seen_value = tk.StringVar(value="0")
+        self.packets_split_value = tk.StringVar(value="0")
 
         self._build_ui()
         self.root.protocol("WM_DELETE_WINDOW", self._on_close)
@@ -40,81 +41,255 @@ class WindowsDpiTool:
     def _build_ui(self):
         style = ttk.Style()
         style.theme_use("clam")
-        style.configure("TButton", font=("Segoe UI", 10), padding=8)
+        style.configure(
+            "TButton",
+            font=("Segoe UI", 10, "bold"),
+            padding=(18, 11),
+            background="#233044",
+            foreground="#e2e8f0",
+            borderwidth=0,
+        )
+        style.map(
+            "TButton",
+            background=[("disabled", "#1b2635"), ("active", "#334155")],
+            foreground=[("disabled", "#64748b")],
+        )
+        style.configure(
+            "Primary.TButton",
+            background="#2563eb",
+            foreground="#ffffff",
+            padding=(22, 12),
+        )
+        style.map(
+            "Primary.TButton",
+            background=[("disabled", "#1e3a5f"), ("active", "#1d4ed8")],
+            foreground=[("disabled", "#94a3b8")],
+        )
+        style.configure(
+            "Secondary.TButton",
+            background="#233044",
+            foreground="#e2e8f0",
+            padding=(22, 12),
+        )
+        style.map(
+            "Secondary.TButton",
+            background=[("disabled", "#1b2635"), ("active", "#334155")],
+            foreground=[("disabled", "#64748b")],
+        )
 
-        header = tk.Frame(self.root, bg="#101720", padx=22, pady=18)
+        page = tk.Frame(self.root, bg="#0b1220")
+        page.pack(fill="both", expand=True)
+
+        header = tk.Frame(page, bg="#0b1220", padx=26, pady=22)
         header.pack(fill="x")
-        tk.Label(
+        logo = tk.Label(
             header,
-            text="DPI Helper",
-            bg="#101720",
+            text="DPI",
+            bg="#1d4ed8",
             fg="#ffffff",
-            font=("Segoe UI", 20, "bold"),
+            font=("Segoe UI", 12, "bold"),
+            padx=12,
+            pady=11,
+        )
+        logo.pack(side="left", padx=(0, 13))
+
+        brand = tk.Frame(header, bg="#0b1220")
+        brand.pack(side="left", anchor="center")
+        tk.Label(
+            brand,
+            text="DPI Helper",
+            bg="#0b1220",
+            fg="#ffffff",
+            font=("Segoe UI", 21, "bold"),
         ).pack(anchor="w")
         tk.Label(
-            header,
-            text="تقسيم انتقائي لحزم HTTP وTLS/SNI — لا يعمل إلا عند الضغط على ابدأ",
-            bg="#101720",
-            fg="#9eacbb",
-            font=("Segoe UI", 10),
-            wraplength=560,
-            justify="left",
-        ).pack(anchor="w", pady=(5, 0))
+            brand,
+            text="مساعد الشبكة  /  Windows network helper",
+            bg="#0b1220",
+            fg="#94a3b8",
+            font=("Segoe UI", 9),
+        ).pack(anchor="w", pady=(3, 0))
 
-        body = tk.Frame(self.root, bg="#182331", padx=18, pady=16)
-        body.pack(fill="both", expand=True, padx=18, pady=(0, 14))
+        tk.Label(
+            header,
+            text="WINDOWS 11  •  64-BIT",
+            bg="#142033",
+            fg="#93c5fd",
+            font=("Segoe UI", 8, "bold"),
+            padx=10,
+            pady=7,
+        ).pack(side="right", anchor="n")
+
+        card = tk.Frame(
+            page,
+            bg="#111c2b",
+            padx=22,
+            pady=20,
+            highlightbackground="#26364b",
+            highlightthickness=1,
+        )
+        card.pack(fill="x", padx=24, pady=(0, 14))
+
+        status_row = tk.Frame(card, bg="#111c2b")
+        status_row.pack(fill="x")
+        tk.Label(
+            status_row,
+            text="الحالة  /  STATUS",
+            bg="#111c2b",
+            fg="#94a3b8",
+            font=("Segoe UI", 9, "bold"),
+        ).pack(anchor="w")
 
         self.status_label = tk.Label(
-            body,
+            status_row,
             textvariable=self.status,
-            bg="#182331",
-            fg="#f5b942",
-            font=("Segoe UI", 13, "bold"),
-            anchor="w",
+            bg="#111c2b",
+            fg="#fbbf24",
+            font=("Segoe UI", 15, "bold"),
         )
-        self.status_label.pack(fill="x")
+        self.status_label.pack(anchor="w", pady=(5, 0))
 
-        tk.Label(
-            body,
-            textvariable=self.stats,
-            bg="#182331",
-            fg="#d4dce6",
-            font=("Segoe UI", 10),
-            anchor="w",
-        ).pack(fill="x", pady=(10, 14))
+        metrics = tk.Frame(card, bg="#111c2b")
+        metrics.pack(fill="x", pady=(18, 18))
+        for index, (english, arabic, value) in enumerate(
+            (
+                ("PACKETS INSPECTED", "الحزم المفحوصة", self.packets_seen_value),
+                ("PACKETS SPLIT", "الحزم المقسّمة", self.packets_split_value),
+            )
+        ):
+            tile = tk.Frame(
+                metrics,
+                bg="#0c1522",
+                padx=15,
+                pady=12,
+                highlightbackground="#1e2b3c",
+                highlightthickness=1,
+            )
+            tile.pack(
+                side="left",
+                fill="both",
+                expand=True,
+                padx=(0, 10) if index == 0 else (0, 0),
+            )
+            tk.Label(
+                tile,
+                text=english,
+                bg="#0c1522",
+                fg="#7f91a8",
+                font=("Segoe UI", 8, "bold"),
+            ).pack(anchor="w")
+            tk.Label(
+                tile,
+                text=arabic,
+                bg="#0c1522",
+                fg="#cbd5e1",
+                font=("Segoe UI", 9),
+            ).pack(anchor="w", pady=(3, 0))
+            tk.Label(
+                tile,
+                textvariable=value,
+                bg="#0c1522",
+                fg="#f8fafc",
+                font=("Segoe UI", 22, "bold"),
+            ).pack(anchor="w", pady=(5, 0))
 
-        controls = tk.Frame(body, bg="#182331")
-        controls.pack(anchor="w")
-        self.start_button = ttk.Button(controls, text="ابدأ", command=self.start)
-        self.start_button.pack(side="left", padx=(0, 8))
-        self.stop_button = ttk.Button(controls, text="إيقاف", command=self.stop, state="disabled")
-        self.stop_button.pack(side="left")
-
-        tk.Label(
-            body,
-            text=(
-                "يحتاج Windows 11 64-bit وتشغيل run_admin.bat كمسؤول. "
-                "لا يضيف تشغيلًا تلقائيًا ولا يغيّر إعدادات الشبكة الدائمة. "
-                "قد يسجل WinDivert برنامج تشغيل مؤقتًا؛ لا تشغّل أداة WinDivert أخرى بالتوازي."
-            ),
-            bg="#182331",
-            fg="#9eacbb",
-            font=("Segoe UI", 9),
-            justify="left",
-            wraplength=540,
-        ).pack(fill="x", pady=(18, 0))
-
-        self.log = tk.Text(
-            body,
-            height=5,
-            wrap="word",
-            bg="#0d141c",
-            fg="#d4dce6",
-            insertbackground="#ffffff",
-            relief="flat",
+        controls = tk.Frame(card, bg="#111c2b")
+        controls.pack(fill="x")
+        self.start_button = ttk.Button(
+            controls,
+            text="ابدأ  /  START",
+            style="Primary.TButton",
+            command=self.start,
+        )
+        self.start_button.pack(side="left", padx=(0, 10))
+        self.stop_button = ttk.Button(
+            controls,
+            text="إيقاف  /  STOP",
+            style="Secondary.TButton",
+            command=self.stop,
             state="disabled",
         )
-        self.log.pack(fill="both", expand=True, pady=(14, 0))
+        self.stop_button.pack(side="left")
+
+        notice = tk.Frame(page, bg="#122033", padx=16, pady=12)
+        notice.pack(fill="x", padx=24, pady=(0, 14))
+        tk.Label(
+            notice,
+            text="ملاحظة التشغيل  /  RUNNING PERMISSIONS",
+            bg="#122033",
+            fg="#93c5fd",
+            font=("Segoe UI", 9, "bold"),
+        ).pack(anchor="w")
+        if self._is_admin():
+            permission_text = (
+                "صلاحيات المسؤول مفعّلة. الالتقاط يدوي ولا يبدأ تلقائيًا."
+                "  /  Administrator access is active. Capture is manual."
+            )
+        else:
+            permission_text = (
+                "أغلق التطبيق وشغّل WindowsDpiHelper.exe كمسؤول قبل البدء."
+                "  /  Close the app and relaunch WindowsDpiHelper.exe as administrator."
+            )
+        tk.Label(
+            notice,
+            text=permission_text,
+            bg="#122033",
+            fg="#cbd5e1",
+            font=("Segoe UI", 9),
+            justify="left",
+            wraplength=660,
+        ).pack(anchor="w", pady=(5, 0))
+        tk.Label(
+            notice,
+            text=(
+                "يفحص اتصالات TCP الصادرة على 80 و443 فقط؛ لا يغيّر إعدادات الشبكة الدائمة."
+                "  /  Outbound TCP ports 80 and 443 only; no permanent network changes."
+            ),
+            bg="#122033",
+            fg="#94a3b8",
+            font=("Segoe UI", 8),
+            justify="left",
+            wraplength=660,
+        ).pack(anchor="w", pady=(5, 0))
+
+        log_panel = tk.Frame(
+            page,
+            bg="#111c2b",
+            padx=16,
+            pady=13,
+            highlightbackground="#26364b",
+            highlightthickness=1,
+        )
+        log_panel.pack(fill="both", expand=True, padx=24, pady=(0, 12))
+        tk.Label(
+            log_panel,
+            text="سجل النشاط  /  ACTIVITY LOG",
+            bg="#111c2b",
+            fg="#cbd5e1",
+            font=("Segoe UI", 9, "bold"),
+        ).pack(anchor="w", pady=(0, 9))
+
+        log_area = tk.Frame(log_panel, bg="#0a111c")
+        log_area.pack(fill="both", expand=True)
+        self.log = tk.Text(
+            log_area,
+            height=5,
+            wrap="word",
+            bg="#0a111c",
+            fg="#cbd5e1",
+            insertbackground="#ffffff",
+            selectbackground="#1d4ed8",
+            relief="flat",
+            borderwidth=0,
+            padx=11,
+            pady=9,
+            font=("Segoe UI", 9),
+            state="disabled",
+        )
+        scrollbar = ttk.Scrollbar(log_area, orient="vertical", command=self.log.yview)
+        self.log.configure(yscrollcommand=scrollbar.set)
+        self.log.pack(side="left", fill="both", expand=True)
+        scrollbar.pack(side="right", fill="y")
 
     @staticmethod
     def _is_admin() -> bool:
@@ -131,7 +306,8 @@ class WindowsDpiTool:
         if not self._is_admin():
             messagebox.showwarning(
                 "صلاحيات مطلوبة",
-                "أغلق الأداة وشغّل run_admin.bat باختيار Run as administrator.",
+                "أغلق الأداة وشغّل WindowsDpiHelper.exe باختيار Run as administrator."
+                "  /  Close the app and relaunch it as administrator.",
                 parent=self.root,
             )
             return
@@ -140,7 +316,7 @@ class WindowsDpiTool:
         self.running = True
         self.start_button.configure(state="disabled")
         self.stop_button.configure(state="normal")
-        self.status.set("جارٍ بدء الالتقاط…")
+        self.status.set("جارٍ البدء… / STARTING…")
         self.status_label.configure(fg="#f5b942")
         self._append_log("بدء الالتقاط اليدوي لحركة TCP على المنفذين 80 و443.")
         self.worker = threading.Thread(target=self._capture, daemon=True)
@@ -148,7 +324,7 @@ class WindowsDpiTool:
 
     def stop(self):
         if self.stop_event and self.running:
-            self.status.set("جارٍ الإيقاف…")
+            self.status.set("جارٍ الإيقاف… / STOPPING…")
             self.stop_button.configure(state="disabled")
             self.stop_event.set()
 
@@ -197,26 +373,27 @@ class WindowsDpiTool:
                 message = self.messages.get_nowait()
                 kind = message[0]
                 if kind == "started":
-                    self.status.set(message[1])
+                    self.status.set("يعمل / RUNNING")
                     self.status_label.configure(fg="#4ade80")
-                    self._append_log(message[1])
+                    self._append_log(f"{message[1]}  /  Capture is active.")
                 elif kind == "stats":
                     self.packets_seen, self.packets_split = message[1], message[2]
-                    self.stats.set(
-                        f"الحزم المفحوصة: {self.packets_seen}  •  الحزم المقسّمة: {self.packets_split}"
-                    )
+                    self.packets_seen_value.set(f"{self.packets_seen:,}")
+                    self.packets_split_value.set(f"{self.packets_split:,}")
                 elif kind == "error":
-                    self.status.set("توقف بسبب خطأ")
+                    self.status.set("خطأ / ERROR")
                     self.status_label.configure(fg="#f87171")
-                    self._append_log(f"خطأ: {message[1]}")
+                    self._append_log(f"خطأ / Error: {message[1]}")
                 elif kind == "stopped":
                     self.running = False
                     self.start_button.configure(state="normal")
                     self.stop_button.configure(state="disabled")
-                    if not self.closing and not self.status.get().startswith("توقف بسبب خطأ"):
-                        self.status.set("متوقف")
+                    if not self.closing and not self.status.get().startswith("خطأ"):
+                        self.status.set("متوقف / STOPPED")
                         self.status_label.configure(fg="#f5b942")
-                        self._append_log("تم إيقاف الالتقاط وإغلاق WinDivert.")
+                        self._append_log(
+                            "تم إيقاف الالتقاط.  /  Capture stopped and WinDivert closed."
+                        )
                     if self.closing:
                         self.root.destroy()
         except queue.Empty:
